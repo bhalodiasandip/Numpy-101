@@ -12,6 +12,7 @@ import numpy as np
 
 # Q. Create a 1D array of numbers from 0 to 9
 # arr = np.arange(10)
+# print(arr)
 
 # Q. Create a 3×3 numpy array of all True’s
 # arr = np.full((3, 3), True, dtype=bool)
@@ -40,6 +41,7 @@ import numpy as np
 # b = np.arange(30, 40).reshape(2,-1)
 # Method 1:
 # c = np.concatenate([a, b], axis=0)
+# print(c)
 # Method 2:
 # c = np.vstack([a, b])
 # print(c)
@@ -150,8 +152,6 @@ import numpy as np
 # print(arr[:, ::-1])
 
 # Q. How to create a 2D array containing random floats between 5 and 10?
-# arr = np.arange(9).reshape(3,3)
-# print(arr)
 # Solution Method 1:
 # rand_arr = np.random.randint(low=5, high=10, size=(5,3)) + np.random.random((5,3))
 # print(rand_arr)
@@ -161,7 +161,7 @@ import numpy as np
 # rand_arr = np.random.uniform(5,10, size=(5,3))
 # print(rand_arr)
 
-# # How to print only 3 decimal places in python numpy array?
+# How to print only 3 decimal places in python numpy array?
 # rand_arr = np.random.random((5,3))
 # # Create the random array
 # rand_arr = np.random.random([5,3])
@@ -238,7 +238,7 @@ import numpy as np
 # Smax, Smin = sepallength.max(), sepallength.min()
 # S = (sepallength - Smin)/(Smax - Smin)
 # print(S)
-# or 
+# # or 
 # S = (sepallength - Smin)/np.ptp(sepallength)  # np.ptp() stands for Peak To Peak, i.e. max - min
 # print(S)
 
@@ -248,7 +248,7 @@ import numpy as np
 # iris = np.genfromtxt(url, delimiter=',', dtype='object')
 # sepallength = np.array([float(row[0]) for row in iris])
 # print(sepallength)
-# Solution
+# # Solution
 # def softmax(x):
 #     """Compute softmax values for each sets of scores in x.
 #     https://stackoverflow.com/questions/34968722/how-to-implement-the-softmax-function-in-python"""
@@ -256,7 +256,7 @@ import numpy as np
 #     return e_x / e_x.sum(axis=0)
 # print(softmax(sepallength))
 # print(np.exp(-1))
-# Solution: 2
+# # Solution: 2
 # For better solution we can use readymade scipy function. in numpy there is no any readymade function.
 # from scipy.special import softmax
 # print(softmax(sepallength))
@@ -278,9 +278,9 @@ import numpy as np
 # # Method 2
 # np.random.seed(100)
 # iris_2d[np.random.randint(150, size=20), np.random.randint(4, size=20)] = np.nan 
-#iris_2d[rows, cols] If rows and cols are arrays of the same length, NumPy pairs them elementwise. So (rows[0], cols[0]), (rows[1], cols[1])
-# Print first 10 rows
-# print(iris_2d[:10])
+# # iris_2d[rows, cols] If rows and cols are arrays of the same length, NumPy pairs them elementwise. So (rows[0], cols[0]), (rows[1], cols[1])
+# # Print first 10 rows
+# print(iris_2d[:100])
 
 
 
@@ -310,7 +310,7 @@ import numpy as np
 # any_nan_in_row = np.array([~np.any(np.isnan(row)) for row in iris_2d])
 # print(iris_2d[any_nan_in_row][:5])
 
-# Method 2: (By Rong)
+# # Method 2: (By Rong)
 # print(iris_2d[np.sum(np.isnan(iris_2d), axis = 1) == 0][:5])
 
 
@@ -376,7 +376,7 @@ import numpy as np
 # label_map = {1: 'small', 2: 'medium', 3: 'large', 4: np.nan}
 # petal_length_cat = [label_map[x] for x in petal_length_bin]
 # # View
-# print(petal_length_cat[:4])
+# print(petal_length_cat[:101])
 
 # Q. How to create a new column from existing columns of a numpy array?
 # url = 'https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data'
@@ -391,7 +391,7 @@ import numpy as np
 # # # Add the new column
 # out = np.hstack([iris_2d, volume])
 # # # View
-# # print(out[:4])
+# print(out[:4])
 
 # print(np.random.random(150))
 # Q. How to do probabilistic sampling in numpy?
@@ -401,11 +401,11 @@ import numpy as np
 # # Get the species column
 # species = iris[:, 4]
 # # Approach 1: Generate Probablistically
-# np.random.seed(100)
-# a = np.array(['Iris-setosa', 'Iris-versicolor', 'Iris-virginica'])
-# species_out = np.random.choice(a, 10, p=[0.5, 0.25, 0.25])
-# print(species_out)
-# Approach 2: Probablistic Sampling (preferred)
+# # np.random.seed(100)
+# # a = np.array(['Iris-setosa', 'Iris-versicolor', 'Iris-virginica'])
+# # species_out = np.random.choice(a, 10, p=[0.5, 0.25, 0.25])
+# # print(species_out)
+# # Approach 2: Probablistic Sampling (preferred)
 # np.random.seed(100)
 # probs = np.r_[np.linspace(0, 0.500, num=50), np.linspace(0.501, .750, num=50), np.linspace(.751, 1.0, num=50)]
 # # print(probs)
@@ -418,11 +418,11 @@ import numpy as np
 # # Q. How to get the second largest value of an array when grouped by another array?
 # url = 'https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data'
 # iris = np.genfromtxt(url, delimiter=',', dtype='object')
-# # # Solution
-# # # Get the species and petal length columns
+# # Solution
+# # Get the species and petal length columns
 # petal_len_setosa = iris[iris[:, 4] == b'Iris-setosa', [2]].astype('float')
 # print(petal_len_setosa)
-# # # Get the second last value
+# # Get the second last value
 # print(np.unique(np.sort(petal_len_setosa))[-2])
 
 
@@ -438,8 +438,8 @@ import numpy as np
 # iris = np.genfromtxt(url, delimiter=',', dtype='object')
 # # # Solution:
 # vals, counts = np.unique(iris[:, 2], return_counts=True)
-# # print(vals)
-# # print(counts)
+# print(vals)
+# print(counts)
 # # print(np.argmax(counts))
 # print(vals[np.argmax(counts)])  #np.argmax() gives the index of the max value
 
@@ -447,17 +447,16 @@ import numpy as np
 # Q. How to find the position of the first occurrence of a value greater than a given value?
 # url = 'https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data'
 # iris = np.genfromtxt(url, delimiter=',', dtype='object')
-# Solution: (edit: changed argmax to argwhere. Thanks Rong!)
-# print(np.argwhere(iris[:, 3].astype(float) > 1.0)[0])
+# print(np.argwhere(iris[:, 3].astype(float) > 1.0)[0][0])
 
 
 # Q.How to replace all values greater than a given value to a given cutoff?
 # np.set_printoptions(precision=2)
 # np.random.seed(100)
 # a = np.random.uniform(1,50, 20)
-# Solution 1: Using np.clip
+# # # Solution 1: Using np.clip
 # print(np.clip(a, a_min=10, a_max=30))
-# Solution 2: Using np.where
+# # # Solution 2: Using np.where
 # print(np.where(a < 10, 10, np.where(a > 30, 30, a)))
 
 
@@ -495,23 +494,23 @@ import numpy as np
 # Compute the counts of unique values row-wise.
 # np.random.seed(100)
 # arr = np.random.randint(1,11,size=(6, 10))
-# print(arr)
+# # # print(arr)
 # def counts_of_all_values_rowwise(arr2d):
 #     # Unique values and its counts row wise
 #     num_counts_array = [np.unique(row, return_counts=True) for row in arr2d]
-#     print(num_counts_array)
-#     print(np.unique(arr2d))
+#     # print(num_counts_array)
+#     # print(np.unique(arr2d))
 #     # Counts of all values row wise
 #     return([[int(b[a==i][0]) if i in a else 0 for i in np.unique(arr2d)] for a, b in num_counts_array])
-# print(counts_of_all_values_rowwise(arr))
-# #> [ 1  2  3  4  5  6  7  8  9 10]
-# #> [[1, 0, 2, 1, 1, 1, 0, 2, 2, 0],
-# #>  [2, 1, 3, 0, 1, 0, 1, 0, 1, 1],
-# #>  [0, 3, 0, 2, 3, 1, 0, 1, 0, 0],
-# #>  [1, 0, 2, 1, 0, 1, 0, 2, 1, 2],
-# #>  [2, 2, 2, 0, 0, 1, 1, 1, 1, 0],
-# #>  [1, 1, 1, 1, 1, 2, 0, 0, 2, 1]]
-# # Example 2:
+# # print(counts_of_all_values_rowwise(arr))
+# # #> [ 1  2  3  4  5  6  7  8  9 10]
+# # #> [[1, 0, 2, 1, 1, 1, 0, 2, 2, 0],
+# # #>  [2, 1, 3, 0, 1, 0, 1, 0, 1, 1],
+# # #>  [0, 3, 0, 2, 3, 1, 0, 1, 0, 0],
+# # #>  [1, 0, 2, 1, 0, 1, 0, 2, 1, 2],
+# # #>  [2, 2, 2, 0, 0, 1, 1, 1, 1, 0],
+# # #>  [1, 1, 1, 1, 1, 2, 0, 0, 2, 1]]
+# # # Example 2:
 # arr = np.array([np.array(list('bill clinton')), np.array(list('narendramodi')), np.array(list('jjayalalitha'))])
 # print(arr)
 # print(counts_of_all_values_rowwise(arr))
@@ -549,7 +548,7 @@ import numpy as np
 # print("C:\n", C)
 
 # # Q.51. How to generate one-hot encodings for an array in numpy?
-# np.random.seed(101) 
+# np.random.seed(101)
 # arr = np.random.randint(1,4, size=7)
 # print(arr)
 # #> array([2, 3, 2, 2, 2, 1])
@@ -558,10 +557,10 @@ import numpy as np
 #     uniqs = np.unique(arr)
 #     out = np.zeros((arr.shape[0], uniqs.shape[0]))
 #     for i, k in enumerate(arr):        
-#         col = np.where(uniqs == k)[0][0]  # Find column index based on unique values
+#         col = np.where(uniqs == k)[0][0]  # Find column index based on unique values        
 #         out[i, col] = 1
 #     return out
-# # print(one_hot_encodings(arr))
+# print(one_hot_encodings(arr))
 # #> array([[ 0.,  1.,  0.],
 # #>        [ 0.,  0.,  1.],
 # #>        [ 0.,  1.,  0.],
@@ -715,24 +714,29 @@ import numpy as np
 # # Q.How to convert a PIL image to numpy array?
 # from io import BytesIO
 # from PIL import Image
-# import PIL, requests
-# # Import image from URL
+# import requests
 # URL = 'https://upload.wikimedia.org/wikipedia/commons/8/8b/Denali_Mt_McKinley.jpg'
-# response = requests.get(URL)
-# # Read it as Image
+# # ✅ Add headers so server thinks we are a browser
+# headers = {
+#     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+#                   "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+# }
+# response = requests.get(URL, headers=headers)
+# response.raise_for_status()  # will now succeed ✅
+# # Open as image
 # I = Image.open(BytesIO(response.content))
-# # Optionally resize
-# I = I.resize([150,150])
+# # Resize
+# I = I.resize((150, 150))
 # # Convert to numpy array
 # arr = np.asarray(I)
-# # Optionaly Convert it back to an image and show
-# im = PIL.Image.fromarray(np.uint8(arr))
-# Image.Image.show(im)
+# # Convert back to Image
+# im = Image.fromarray(np.uint8(arr))
+# im.show()
 
 
 # # Q.How to drop all missing values from a numpy array?
 # a = np.array([1,2,3,np.nan,5,6,7,np.nan])
-# a[~np.isnan(a)]
+# print(a[~np.isnan(a)])
 
 
 # # before go below example explain this.
@@ -751,7 +755,10 @@ import numpy as np
 
 # Q.63. How to find all the local maxima (or peaks) in a 1d array?
 # a = np.array([1, 3, 7, 1, 2, 6, 0, 1])
+# print(a)
 # doublediff = np.diff(np.sign(np.diff(a)))
+# print(np.diff(a))
+# print(np.sign(np.diff(a)))
 # print(doublediff)
 # peak_locations = np.where(doublediff == -2)[0] + 1
 # print(peak_locations)
@@ -801,7 +808,7 @@ import numpy as np
 # print(moving_average(Z, n=3).round(2))
 # # Method 2:  # Thanks AlanLRH!
 # # np.ones(3)/3 gives equal weights. Use np.ones(4)/4 for window size 4.
-# np.convolve(Z, np.ones(3)/3, mode='valid')
+# print(np.convolve(Z, np.ones(3)/3, mode='valid'))
 
 # #> array:  [8 8 3 7 7 0 4 2 5 2]
 # #> moving average:  [ 6.33  6.    5.67  4.67  3.67  2.    3.67  3.  ]
@@ -821,12 +828,15 @@ import numpy as np
 # # Q.69. How to fill in missing dates in an irregular series of numpy dates?
 # # Q. Given an array of a non-continuous sequence of dates. Make it a continuous sequence of dates, by filling in the missing dates.
 # dates = np.arange(np.datetime64('2018-02-01'), np.datetime64('2018-02-25'), 2)
-# print(dates)
+# print(len(dates))
+# print(len(np.diff(dates)))
 # # Solution ---------------
 # filled_in = np.array([np.arange(date, (date+d)) for date, d in zip(dates, np.diff(dates))]).reshape(-1)
 # # add the last day
+# print(filled_in)
 # output = np.hstack([filled_in, dates[-1]])
-# # For loop version -------
+# print(output)
+# For loop version -------
 # out = []
 # for date, d in zip(dates, np.diff(dates)):
 #     out.append(np.arange(date, (date+d)))
@@ -838,6 +848,7 @@ import numpy as np
 
 # Q.70. How to create strides from a given 1D array?
 # Q. From the given 1d array arr, generate a 2d matrix using strides, with a window length of 4 and strides of 2, like [[0,1,2,3], [2,3,4,5], [4,5,6,7]..]
+# For better understand before jump to example ask chatgpt about stride formula and how it works.
 # def gen_strides(a, stride_len=5, window_len=5):
 #     n_strides = ((a.size-window_len)//stride_len) + 1
 #     print(n_strides)
